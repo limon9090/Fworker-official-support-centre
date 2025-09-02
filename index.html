@@ -2,377 +2,505 @@
 <html lang="bn" data-theme="light">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
-    <title>সাপোর্ট সেন্টার</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fworker সাপোর্ট সেন্টার</title>
+    <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+
         :root {
-            /* New Modern Green Color Palette */
-            --primary-color: #10B981;  /* A fresh, modern green */
-            --secondary-color: #059669; /* A darker shade for gradients/hovers */
-            --background-body: #f7fafc; /* A very light, clean gray */
+            --primary-color: #7B1FA2; /* Jam Color */
+            --light-primary: #EDE7F6; /* Light Purple */
+            --background-body: #F3E5F5; /* Lighter Purple Background */
             --card-bg: #ffffff;
-            --text-dark: #1f2937;
-            --text-light: #6b7280;
-            --border-color: #e5e7eb;
-            --header-bg: #ffffff;
-            --chat-bubble-user-bg: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
-            --chat-bubble-bot-bg: #e5e7eb;
-            --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.07);
-            --shadow-medium: 0 8px 20px rgba(0, 0, 0, 0.1);
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html, body { height: 100%; width: 100%; overflow: hidden; }
-        body { 
-            font-family: 'Hind Siliguri', sans-serif; 
-            background-color: var(--background-body); 
-            color: var(--text-dark);
+            --text-dark: #424242;
+            --text-light: #757575;
+            --border-color: #E1BEE7; /* Purple Border */
+            --shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            --online-color: #4CAF50; /* Green for online */
+            --online-dot-size: 8px;
         }
 
-        /* --- Animated Background --- */
-        .background-animation {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            overflow: hidden;
+        [data-theme="dark"] {
+            --primary-color: #BA68C8; /* Lighter Jam for Dark */
+            --light-primary: #4A148C; /* Darker Purple */
+            --background-body: #212121;
+            --card-bg: #303030;
+            --text-dark: #E0E0E0;
+            --text-light: #BDBDBD;
+            --border-color: #6A1B9A;
         }
-        .blob {
-            position: absolute;
-            border-radius: 50%;
-            background: rgba(16, 185, 129, 0.1);
-            filter: blur(80px);
-            animation: float 20s infinite alternate;
-        }
-        .blob1 { width: 300px; height: 300px; top: -50px; left: -100px; animation-duration: 25s; }
-        .blob2 { width: 250px; height: 250px; bottom: -80px; right: -80px; animation-duration: 22s; animation-delay: -10s; }
         
-        @keyframes float {
-            from { transform: translate(0, 0) rotate(0deg); }
-            to { transform: translate(40vw, 30vh) rotate(180deg); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+            background: var(--background-body);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
         }
         
         .mobile-container {
-            width: 100%; height: 100%;
-            display: flex; flex-direction: column; overflow: hidden;
-            position: relative;
-            z-index: 1;
+            width: 375px; height: 812px; border-radius: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2); position: relative;
+            background-color: var(--card-bg); overflow: hidden;
+            display: flex; flex-direction: column;
         }
 
-        .page-header {
-            display: flex; align-items: center; padding: 15px;
-            background: var(--header-bg); flex-shrink: 0;
-            border-bottom: 1px solid var(--border-color);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-        }
-        .page-header .back-btn { font-size: 20px; color: var(--text-dark); text-decoration: none; }
-        .page-header h2 { font-size: 20px; font-weight: 600; color: var(--text-dark); text-align: center; flex-grow: 1; transform: translateX(-10px); }
-        
-        .page-content { flex-grow: 1; overflow-y: auto; padding: 20px; }
-        .page-content::-webkit-scrollbar { display: none; }
-        
-        .intro-section { text-align: center; margin-bottom: 30px; }
-        .intro-section h3 { font-size: 24px; font-weight: 700; color: var(--text-dark); margin-bottom: 8px; }
-        .intro-section p { font-size: 15px; color: var(--text-light); max-width: 90%; margin: auto; }
-        
-        .section-title { font-size: 18px; font-weight: 600; color: var(--text-dark); margin-bottom: 15px; }
-        
-        .admin-scroller { display: flex; gap: 15px; overflow-x: auto; padding-bottom: 15px; margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
-        .admin-scroller::-webkit-scrollbar { display: none; }
-        .admin-card {
-            flex: 0 0 160px; text-align: center; background: var(--card-bg);
-            border-radius: 20px; padding: 20px 15px; box-shadow: var(--shadow-soft);
-            border: 2px solid transparent; transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); cursor: pointer;
-        }
-        .admin-card.active { 
-            border-color: var(--primary-color); 
-            transform: translateY(-8px);
-            box-shadow: var(--shadow-medium);
-        }
-        .admin-avatar-wrapper { position: relative; width: 80px; height: 80px; margin: 0 auto 10px; }
-        .admin-avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary-color); }
-        .online-status { position: absolute; bottom: 5px; right: 5px; width: 15px; height: 15px; background: #2ecc71; border-radius: 50%; border: 2px solid white; }
-        .admin-card h4 { font-size: 16px; font-weight: 600; margin-bottom: 3px; }
-        .admin-card p { font-size: 13px; color: var(--text-light); }
-        .contact-options {
-            max-height: 0; overflow: hidden; transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
-            display: flex; justify-content: center; gap: 15px; padding-top: 0;
-        }
-        .admin-card.active .contact-options { max-height: 100px; padding-top: 15px; }
-        .contact-icon { width: 40px; height: 40px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 20px; color: white; text-decoration: none; box-shadow: var(--shadow-soft); transform: translateY(10px); opacity: 0; transition: all 0.3s ease; }
-        .admin-card.active .contact-icon { transform: translateY(0); opacity: 1; }
-        .admin-card.active .contact-icon:nth-child(1) { transition-delay: 0.1s; }
-        .admin-card.active .contact-icon:nth-child(2) { transition-delay: 0.2s; }
-        .admin-card.active .contact-icon:nth-child(3) { transition-delay: 0.3s; }
-        .bg-whatsapp { background: #25D366; } .bg-messenger { background: #00B2FF; } .bg-telegram { background: #2AABEE; }
-        
-        .policy-section { background: var(--card-bg); border-radius: 20px; padding: 20px; box-shadow: var(--shadow-soft); }
-        .policy-list { list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 15px; }
-        .policy-item { display: flex; align-items: flex-start; gap: 15px; }
-        .policy-item i { color: var(--primary-color); font-size: 18px; padding-top: 3px; }
-        .policy-item p { font-size: 14px; line-height: 1.6; color: var(--text-light); }
-        
-        .live-chat-fab {
-            position: fixed; bottom: 25px; right: 25px; width: 60px; height: 60px;
-            background: var(--chat-bubble-user-bg); color: white; border-radius: 50%;
-            display: flex; justify-content: center; align-items: center;
-            font-size: 24px; text-decoration: none; box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
-            animation: pulse 2s infinite; z-index: 99; cursor: pointer; transition: transform 0.3s ease;
-        }
-        .live-chat-fab:hover { transform: scale(1.1); }
-        @keyframes pulse { 0% { transform: scale(0.95); box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3); } 70% { transform: scale(1.05); box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5); } 100% { transform: scale(0.95); box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3); } }
-        
-        /* --- Live Chat Modal Styling --- */
-        #live-chat-modal {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background-color: var(--card-bg); z-index: 100;
-            display: flex; flex-direction: column;
-            transform: translateY(100%);
-            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        #live-chat-modal.active { transform: translateY(0); }
-        
         .chat-header {
-            display: flex; align-items: center; padding: 10px 15px;
-            background: var(--chat-bubble-user-bg); color: white; flex-shrink: 0;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 15px 20px; min-height: 70px; background: var(--light-primary);
+            border-bottom: 1px solid var(--border-color);
+            flex-shrink: 0;
         }
-        .chat-header .close-chat-btn { font-size: 20px; color: white; text-decoration: none; margin-right: 15px; cursor: pointer; }
-        .chat-header img { width: 40px; height: 40px; border-radius: 50%; margin-right: 10px; border: 2px solid white; }
-        .chat-header .info h3 { font-size: 16px; font-weight: 600; margin: 0; }
-        .chat-header .info p { font-size: 12px; opacity: 0.9; margin: 0; }
-        
-        .chat-body { flex-grow: 1; overflow-y: auto; padding: 20px; background-color: var(--background-body); }
+
+        .chat-header .profile-info {
+            display: flex; align-items: center;
+            position: relative;
+        }
+        .chat-header .profile-pic {
+            width: 45px; height: 45px; border-radius: 50%;
+            background-color: #ccc; /* Placeholder for image */
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; color: var(--text-light);
+            overflow: hidden;
+            position: relative;
+            margin-right: 10px;
+        }
+        .chat-header .profile-pic img {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+        .chat-header .profile-name-status {
+            display: flex; flex-direction: column;
+            align-items: flex-start;
+        }
+        .chat-header .profile-name {
+            font-size: 16px; font-weight: 600; color: var(--text-dark);
+            display: flex; align-items: center;
+        }
+        .chat-header .profile-name .verified-icon {
+            font-size: 14px; color: var(--primary-color); margin-left: 5px;
+        }
+        .chat-header .online-status {
+            font-size: 12px; color: var(--text-light);
+            display: flex; align-items: center;
+        }
+        .chat-header .online-dot {
+            width: var(--online-dot-size); height: var(--online-dot-size);
+            background-color: var(--online-color); border-radius: 50%;
+            margin-right: 5px;
+        }
+        .chat-header .menu-icon {
+            font-size: 24px; color: var(--primary-color); cursor: pointer;
+        }
+
+        /* Chat Body */
+        .chat-body {
+            flex-grow: 1; overflow-y: auto; padding: 20px;
+            display: flex; flex-direction: column;
+            gap: 10px; background: var(--background-body);
+        }
         .chat-body::-webkit-scrollbar { display: none; }
-        
-        .chat-message { display: flex; margin-bottom: 15px; max-width: 85%; }
-        .chat-message p { padding: 12px 18px; border-radius: 20px; font-size: 15px; line-height: 1.6; }
-        .user { margin-left: auto; justify-content: flex-end; }
-        .user p { background: var(--chat-bubble-user-bg); color: white; border-bottom-right-radius: 5px; }
-        .bot { margin-right: auto; justify-content: flex-start; }
-        .bot p { background: var(--chat-bubble-bot-bg); color: var(--text-dark); border-bottom-left-radius: 5px; }
-        .bot a { color: var(--secondary-color); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--secondary-color);}
-        
-        .quick-replies { padding: 10px 15px; flex-shrink: 0; overflow-x: auto; display: flex; gap: 10px; background: var(--card-bg); border-top: 1px solid var(--border-color); }
-        .quick-replies::-webkit-scrollbar { display: none; }
-        .quick-reply-btn { flex-shrink: 0; background: none; border: 1px solid var(--primary-color); color: var(--primary-color); padding: 8px 15px; border-radius: 20px; font-size: 13px; cursor: pointer; transition: all 0.2s ease; }
-        .quick-reply-btn:hover { background: var(--primary-color); color: white; }
-        
-        .chat-footer {
-            display: flex; align-items: center; gap: 10px; padding: 10px 15px;
-            background: var(--card-bg); border-top: 1px solid var(--border-color);
+
+        .message {
+            max-width: 80%; padding: 10px 15px; border-radius: 15px;
+            font-size: 14px; line-height: 1.5;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
         }
-        .chat-input { flex-grow: 1; background: var(--background-body); border: 1px solid var(--border-color); border-radius: 25px; padding: 12px 20px; font-size: 15px; font-family: inherit; resize: none; transition: border-color 0.3s; }
-        .chat-input:focus { outline: none; border-color: var(--primary-color); }
-        .send-btn { background: var(--chat-bubble-user-bg); color: white; border: none; width: 48px; height: 48px; border-radius: 50%; font-size: 18px; cursor: pointer; flex-shrink: 0; transition: transform 0.2s ease; }
-        .send-btn:active { transform: scale(0.9); }
+        .message.user-message {
+            background: var(--primary-color); color: white;
+            align-self: flex-end; border-bottom-right-radius: 5px;
+        }
+        .message.bot-message {
+            background: var(--card-bg); color: var(--text-dark);
+            align-self: flex-start; border: 1px solid var(--border-color);
+            border-bottom-left-radius: 5px;
+        }
+        .message.quick-reply-btn {
+            background: var(--light-primary); color: var(--primary-color);
+            border: 1px solid var(--primary-color); cursor: pointer;
+            align-self: flex-start;
+            font-weight: 500;
+            padding: 8px 12px;
+            margin-top: 5px;
+            width: fit-content;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+        .message.quick-reply-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Chat Input */
+        .chat-input {
+            display: flex; padding: 15px 20px; background: var(--card-bg);
+            border-top: 1px solid var(--border-color); flex-shrink: 0;
+            align-items: center;
+            order: 3; /* Ensure it's below chat-body and quick-reply-suggestions */
+        }
+        .chat-input input {
+            flex-grow: 1; border: 1px solid var(--border-color);
+            border-radius: 25px; padding: 12px 15px;
+            font-size: 14px; color: var(--text-dark);
+            background-color: var(--background-body);
+            margin-right: 10px;
+        }
+        .chat-input input:focus {
+            outline: none; border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(123, 31, 162, 0.1);
+        }
+        .chat-input button {
+            background: var(--primary-color); color: white;
+            border: none; border-radius: 50%; width: 45px; height: 45px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px; cursor: pointer; transition: background 0.3s ease;
+        }
+        .chat-input button:hover { background: #9C27B0; }
+
+        /* Admin List Sidebar */
+        .sidebar {
+            position: absolute; top: 0; right: -100%; width: 80%; height: 100%;
+            background: var(--card-bg); box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            transition: right 0.3s ease-in-out; z-index: 50;
+            padding: 20px; display: flex; flex-direction: column;
+        }
+        .sidebar.active { right: 0; }
+        .sidebar-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--border-color);
+        }
+        .sidebar-header h3 { font-size: 18px; color: var(--text-dark); }
+        .sidebar-header .close-sidebar-btn { font-size: 24px; color: var(--text-light); cursor: pointer; }
+        .admin-list {
+            flex-grow: 1; overflow-y: auto;
+        }
+        .admin-item {
+            display: flex; align-items: center; margin-bottom: 15px;
+            padding: 10px; border-radius: 10px; background: var(--background-body);
+            border: 1px solid var(--border-color);
+        }
+        .admin-item .admin-profile-pic {
+            width: 40px; height: 40px; border-radius: 50%;
+            background-color: var(--light-primary);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px; color: var(--primary-color);
+            overflow: hidden; margin-right: 10px;
+        }
+        .admin-item .admin-profile-pic img {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+        .admin-item .admin-info {
+            flex-grow: 1;
+        }
+        .admin-item .admin-name {
+            font-size: 15px; font-weight: 600; color: var(--text-dark);
+        }
+        .admin-item .admin-role {
+            font-size: 12px; color: var(--text-light);
+        }
+        .admin-item .whatsapp-btn {
+            background: #25D366; color: white; border: none; padding: 8px 12px;
+            border-radius: 20px; font-size: 14px; cursor: pointer;
+            display: flex; align-items: center; gap: 5px;
+            transition: background 0.2s ease;
+        }
+        .admin-item .whatsapp-btn:hover { background: #1DA851; }
+        .admin-item .whatsapp-btn i { font-size: 16px; }
+
+        /* Quick Reply Suggestions */
+        .quick-reply-suggestions {
+            display: flex;
+            flex-wrap: wrap; /* Allow wrapping for multiple buttons */
+            gap: 8px;
+            padding: 10px 20px;
+            border-top: 1px solid var(--border-color);
+            background: var(--card-bg);
+            flex-shrink: 0;
+            order: 2; /* Place it above chat-input but below chat-body */
+            justify-content: center; /* Center the buttons */
+        }
+        .quick-reply-suggestions .suggestion-btn {
+            background: var(--light-primary);
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap; /* Prevent text wrapping within button */
+            flex-grow: 1; /* Allow buttons to grow to fill space */
+            max-width: calc(50% - 4px); /* Max two buttons per row */
+            text-align: center;
+        }
+        .quick-reply-suggestions .suggestion-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Account Verify Specific Styling */
+        .message.bot-message.account-verify {
+            background-color: var(--light-primary);
+            border-color: var(--primary-color);
+            color: var(--text-dark);
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-top: 10px;
+        }
+        .message.bot-message.account-verify strong {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+        .message.bot-message.account-verify ul {
+            list-style: disc;
+            margin-left: 20px;
+            margin-top: 10px;
+            color: var(--text-dark);
+        }
+        .message.bot-message.account-verify ul li {
+            margin-bottom: 5px;
+        }
+        .message.bot-message.account-verify .video-link {
+            display: block;
+            margin-top: 15px;
+            padding: 10px 15px;
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        .message.bot-message.account-verify .video-link:hover {
+            background-color: #9C27B0;
+        }
+        .video-link i {
+            margin-right: 8px;
+        }
     </style>
 </head>
 <body>
-    <!-- Animated background element -->
-    <div class="background-animation">
-        <div class="blob blob1"></div>
-        <div class="blob blob2"></div>
-    </div>
-
     <div class="mobile-container">
-        <!-- Main Support Page -->
-        <header class="page-header">
-            <a href="javascript:history.back()" class="back-btn"><i class="fas fa-arrow-left"></i></a>
-            <h2>সাপোর্ট সেন্টার</h2>
+        <header class="chat-header">
+            <div class="profile-info">
+                <div class="profile-pic">
+                    <img src="https://i.ibb.co/KxT2fBQY/1000091673.png" alt="User Profile"> <!-- Replace with actual image URL -->
+                    <!-- <i class="fas fa-user"></i> Fallback icon if no image -->
+                </div>
+                <div class="profile-name-status">
+                    <div class="profile-name">
+                        <span>Fworker Support</span>
+                        <i class="fas fa-check-circle verified-icon"></i>
+                    </div>
+                    <div class="online-status">
+                        <span class="online-dot"></span>
+                        <span>অনলাইন</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-icon" id="menu-btn"><i class="fas fa-bars"></i></div>
         </header>
-
-        <main class="page-content">
-            <div class="intro-section">
-                <h3>সাহায্য প্রয়োজন?</h3>
-                <p>আমরা আছি আপনার পাশে। যেকোনো প্রয়োজনে আমাদের দক্ষ অ্যাডমিনদের সাথে সরাসরি যোগাযোগ করুন।</p>
-            </div>
-
-            <h3 class="section-title">আমাদের অ্যাডমিনগণ</h3>
-            <div class="admin-scroller">
-                <!-- Admins will be generated here by JS -->
-            </div>
-
-            <div style="margin-top: 30px;">
-                <h3 class="section-title">সাপোর্টের নীতিমালা</h3>
-                <div class="policy-section">
-                    <ul class="policy-list">
-                        <li class="policy-item"><i class="fas fa-check-circle"></i><p>আপনার সমস্যার কথা স্পষ্টভাবে গুছিয়ে বলুন।</p></li>
-                        <li class="policy-item"><i class="fas fa-check-circle"></i><p>যোগাযোগ করার সময় আপনার ইউজারনেম বা আইডি উল্লেখ করুন।</p></li>
-                        <li class="policy-item"><i class="fas fa-check-circle"></i><p>ধৈর্য ধরে অ্যাডমিনের উত্তরের জন্য অপেক্ষা করুন।</p></li>
-                        <li class="policy-item"><i class="fas fa-check-circle"></i><p>অপ্রাসঙ্গিক বা অযাচিত মেসেজ পাঠানো থেকে বিরত থাকুন।</p></li>
-                    </ul>
-                </div>
-            </div>
-        </main>
         
-        <div id="live-chat-fab" class="live-chat-fab"><i class="fas fa-headset"></i></div>
+        <main class="chat-body" id="chat-body">
+            <!-- Initial Bot Message -->
+            <div class="message bot-message">
+                স্বাগতম! Fworker সাপোর্ট সেন্টারে আপনাকে কিভাবে সাহায্য করতে পারি? আপনি নিচের অপশনগুলো থেকে প্রশ্ন করতে পারেন অথবা আপনার প্রশ্ন লিখে পাঠান।
+            </div>
+            <!-- Chat messages will be appended here -->
+        </main>
 
-        <!-- Live Chat Modal (Full Screen) -->
-        <div id="live-chat-modal">
-            <header class="chat-header">
-                <i class="fas fa-arrow-left close-chat-btn"></i>
-                <img src="https://i.ibb.co/6rFVs4w/bot-avatar.png" alt="Bot">
-                <div class="info">
-                    <h3>লাইভ সাপোর্ট</h3>
-                    <p>সবসময় অ্যাক্টিভ</p>
+        <!-- Quick Reply Suggestions for common questions - MOVED HERE -->
+        <div class="quick-reply-suggestions" id="initial-quick-replies">
+            <button class="suggestion-btn" data-question="কিভাবে একাউন্ট ভেরিফাই করব?">একাউন্ট ভেরিফাই</button>
+            <button class="suggestion-btn" data-question="কিভাবে উইথড্র করব?">উইথড্র</button>
+            <button class="suggestion-btn" data-question="টাস্কের কাজ কিভাবে করব?">টাস্কের কাজ</button>
+            <button class="suggestion-btn" data-question="লাইক ফলো কাজ কিভাবে করব?">লাইক ফলো কাজ</button>
+            <button class="suggestion-btn" data-question="এডমিনের সাথে যোগাযোগ করব কিভাবে?">এডমিনের সাথে যোগাযোগ</button>
+            <button class="suggestion-btn" data-question="আমি Fworker সম্পর্কে জানতে চাই।">Fworker সম্পর্কে</button>
+        </div>
+        
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder="আপনার প্রশ্ন লিখুন...">
+            <button id="send-btn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+
+        <!-- Admin List Sidebar -->
+        <div class="sidebar" id="admin-sidebar">
+            <div class="sidebar-header">
+                <h3>এডমিন লিস্ট</h3>
+                <i class="fas fa-times close-sidebar-btn" id="close-sidebar-btn"></i>
+            </div>
+            <div class="admin-list">
+                <div class="admin-item">
+                    <div class="admin-profile-pic">
+                        <img src="https://i.ibb.co/0RZBFXSk/1000092446.jpg" alt="Admin 1">
+                    </div>
+                    <div class="admin-info">
+                        <div class="admin-name">𝑭𝒐𝒖𝒏𝒅𝒆𝒓 𝒐𝒇 𝑪𝑬𝑶 𝑯𝒂𝒔𝒔𝒂𝒏
+ </div>
+                        <div class="admin-role">সাপোর্ট ম্যানেজার (+8801614775866)</div>
+                    </div>
+                    <a href="https://wa.me/8801614775866" target="_blank" class="whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> যোগাযোগ
+                    </a>
                 </div>
-            </header>
-    
-            <div class="chat-body" id="chat-body">
-                <!-- Messages will appear here -->
+                <div class="admin-item">
+                    <div class="admin-profile-pic">
+                        <img src="https://i.ibb.co/y1SHDdT/1000095946.jpg" alt="Admin 2">
+                    </div>
+                    <div class="admin-info">
+                        <div class="admin-name">𝑲𝒉𝒂𝒅𝒊𝒋𝒂 𝑵𝒖𝒓</div>
+                        <div class="admin-role">টেকনিক্যাল সাপোর্ট (+8801401680317)</div>
+                    </div>
+                    <a href="https://wa.me/8801401680317" target="_blank" class="whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> যোগাযোগ
+                    </a>
+                </div>
+                <div class="admin-item">
+                    <div class="admin-profile-pic">
+                        <img src="https://i.ibb.co/qYYwSs66/1000095952.jpg" alt="Admin 3">
+                    </div>
+                    <div class="admin-info">
+                        <div class="admin-name">𝑬𝒔𝒓𝒂𝒕 𝑱𝒂𝒉𝒂𝒏 𝑻𝒂𝒏𝒊𝒚𝒂</div>
+                        <div class="admin-role">টেকনিক্যাল সাপোর্ট (+8801814656054)</div>
+                    </div>
+                    <a href="https://wa.me/8801814656054" target="_blank" class="whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> যোগাযোগ
+                    </a>
+                </div>
+                <!-- Add more admin items as needed -->
             </div>
-    
-            <div class="quick-replies" id="quick-replies">
-                <!-- Buttons will be generated by JS -->
-            </div>
-    
-            <footer class="chat-footer">
-                <input type="text" id="chat-input" class="chat-input" placeholder="এখানে মেসেজ লিখুন...">
-                <button id="send-btn" class="send-btn"><i class="fas fa-paper-plane"></i></button>
-            </footer>
         </div>
     </div>
 
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    // --- Admin Card Logic ---
-    const adminData = [
-        { name: 'মোঃ রায়হান', avatar: 'https://i.pravatar.cc/150?u=admin1', whatsapp: '8801614775866', messenger: 'user1', telegram: 'user1' },
-        { name: 'সুমন আহমেদ', avatar: 'https://i.pravatar.cc/150?u=admin2', whatsapp: '8801614775866', messenger: 'user2', telegram: 'user2' },
-        { name: 'আলিয়া খাতুন', avatar: 'https://i.pravatar.cc/150?u=admin3', whatsapp: '8801614775866', messenger: 'user3', telegram: 'user3' },
-        { name: 'জাহিদ হাসান', avatar: 'https://i.pravatar.cc/150?u=admin4', whatsapp: '8801614775866', messenger: 'user4', telegram: 'user4' },
-        { name: 'ফারজানা ইসলাম', avatar: 'https://i.pravatar.cc/150?u=admin5', whatsapp: '8801614775866', messenger: 'user5', telegram: 'user5' }
-    ];
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.getElementById('menu-btn');
+            const adminSidebar = document.getElementById('admin-sidebar');
+            const closeSidebarBtn = document.getElementById('close-sidebar-btn');
+            const chatBody = document.getElementById('chat-body');
+            const userInput = document.getElementById('user-input');
+            const sendBtn = document.getElementById('send-btn');
+            const initialQuickReplies = document.getElementById('initial-quick-replies');
 
-    const adminScroller = document.querySelector('.admin-scroller');
-    adminData.forEach(admin => {
-        const card = document.createElement('div');
-        card.className = 'admin-card';
-        card.innerHTML = `
-            <div class="admin-avatar-wrapper">
-                <img src="${admin.avatar}" alt="${admin.name}" class="admin-avatar">
-                <div class="online-status"></div>
-            </div>
-            <h4>${admin.name}</h4>
-            <p>সাপোর্ট এক্সপার্ট</p>
-            <div class="contact-options">
-                <a href="https://wa.me/${admin.whatsapp}" target="_blank" class="contact-icon bg-whatsapp"><i class="fab fa-whatsapp"></i></a>
-                <a href="https://m.me/${admin.messenger}" target="_blank" class="contact-icon bg-messenger"><i class="fab fa-facebook-messenger"></i></a>
-                <a href="https://t.me/${admin.telegram}" target="_blank" class="contact-icon bg-telegram"><i class="fab fa-telegram-plane"></i></a>
-            </div>
-        `;
-        adminScroller.appendChild(card);
-        
-        card.addEventListener('click', (e) => {
-            // If a contact icon is clicked, don't toggle the card state
-            if (e.target.closest('.contact-icon')) {
-                return;
+            // Toggle Sidebar
+            menuBtn.addEventListener('click', () => {
+                adminSidebar.classList.add('active');
+            });
+            closeSidebarBtn.addEventListener('click', () => {
+                adminSidebar.classList.remove('active');
+            });
+
+            // Bot Responses
+            const botResponses = {
+                "হাই": "হ্যালো! কিভাবে আপনাকে সাহায্য করতে পারি?",
+                "হ্যালো": "হাই! Fworker সাপোর্ট সেন্টারে স্বাগতম। আপনার প্রশ্নটি বলুন।",
+               "কিভাবে একাউন্ট ভেরিফাই করব?": `
+    <strong>একাউন্ট ভেরিফাই করার প্রক্রিয়া:</strong>
+    <ul>
+        <li>ভেরিফাই করতে কোনো কাগজপত্র বা তথ্য জমা দিতে হবে না।</li>
+        <li>শুধু নিচে দেওয়া ভিডিওটি দেখে প্রক্রিয়াটি ভালোভাবে বুঝে নিন।</li>
+        <li>যদি আপনি আমাদের গ্রুপ থেকে এসে থাকেন, তাহলে এডমিনকে বলুন কিভাবে ভেরিফাই করতে হবে।</li>
+        <li>এডমিন আপনাকে পুরো প্রক্রিয়াটি গাইড করবেন।</li>
+    </ul>
+    বিস্তারিত জানতে নিচের ভিডিওটি দেখুন:
+    <a href="https://www.youtube.com/watch?v=your_account_verify_video_link" target="_blank" class="video-link">
+        <i class="fab fa-youtube"></i> ভিডিও দেখুন
+    </a>
+
+                `,
+                "কিভাবে উইথড্র করব?": "আপনি মাত্র ৪০ টাকা হলেই উত্তোলন করতে পারবেন। উত্তোলনের জন্য আপনার ব্যালেন্সে ন্যূনতম ৪০ টাকা থাকতে হবে। এরপর বাম পাশে থাকা ফ্রি লাইন মেনুতে ক্লিক করে 'উইথড্র' অপশনে যান। সেখানে আপনার পেমেন্ট মেথড (যেমন বিকাশ, রকেট, নগদ) নির্বাচন করে প্রয়োজনীয় তথ্য পূরণ করে রিকোয়েস্ট পাঠান। এডমিন আপনার উত্তোলনের অনুরোধ ২৪ থেকে ৭২ ঘণ্টার মধ্যে প্রক্রিয়া করবেন। ধন্যবাদ।"
+,
+                "উইথড্র": "টাকা উইথড্র করার জন্য, আপনাকে উইথড্র অপশনে যেতে হবে, আপনার পেমেন্ট মেথড (যেমন বিকাশ, রকেট, নগদ) নির্বাচন করতে হবে এবং পরিমাণ উল্লেখ করে অনুরোধ পাঠাতে হবে। সাধারণত ২৪-৪৮ ঘণ্টার মধ্যে পেমেন্ট প্রক্রিয়া করা হয়।",
+              "টাস্কের কাজ কিভাবে করব?": "টাস্কের কাজ করার জন্য, 'টাস্ক' সেকশনে যান। এখানে দুই ধরনের কাজ পাবেন: ডেইলি টাস্ক এবং মাইক্রো জব। ডেইলি টাস্ক কমপ্লিট করে ইনকাম করতে পারবেন, আর মাইক্রো জবের মাধ্যমে আরও ইনকাম করতে পারবেন। হোম পেজ থেকে এই দুইটি সেকশন প্রতিদিন আনলিমিটেড কাজের জন্য অ্যাক্সেস করা যাবে। প্রতিটি টাস্কের জন্য নির্দিষ্ট নির্দেশনা থাকবে, সেগুলো অনুসরণ করে কাজ শেষ করুন।",
+                "লাইক ফলো কাজ কিভাবে করব?": "লাইক ফলো কাজ করার জন্য, আপনাকে 'লাইক ফলো' সেকশনে যেতে হবে। সেখানে TikTok বা Instagram এর মতো প্ল্যাটফর্মে লাইক, ফলো বা কমেন্ট করার জন্য কাজ পাবেন। প্রতিটি কাজের জন্য লিংক দেওয়া থাকবে, লিংকে ক্লিক করে কাজটি সম্পন্ন করে স্ক্রিনশট সাবমিট করুন।",
+                "কিভাবে কি করব?": "আপনার নির্দিষ্ট প্রশ্নটি করুন, আমি সাহায্য করার চেষ্টা করব। আপনি কি একাউন্ট ভেরিফাই, উইথড্র, বা কোনো নির্দিষ্ট কাজের বিষয়ে জানতে চান?",
+                "এডমিনের সাথে যোগাযোগ করব কিভাবে?": "এডমিনের সাথে যোগাযোগ করার জন্য আপনি উপরের ডান কোণে থাকা মেনু (তিনটি বার) আইকনে ক্লিক করে 'এডমিন লিস্ট' দেখতে পারেন। সেখানে এডমিনদের নাম, পদবি এবং হোয়াটসঅ্যাপে সরাসরি যোগাযোগের অপশন পাবেন।",
+                "আমি Fworker সম্পর্কে জানতে চাই।": "Fworker হলো একটি অনলাইন প্ল্যাটফর্ম যেখানে আপনি বিভিন্ন ছোট ছোট কাজ যেমন লাইক, ফলো, টাইপিং এবং অন্যান্য ডিজিটাল টাস্ক সম্পন্ন করে অর্থ উপার্জন করতে পারেন। আমরা সহজ এবং সুরক্ষিত উপায়ে আয়ের সুযোগ প্রদান করি।\n\n🎉✨ Welcome to Fworker Family ✨🎉\n\n🌟 আমাদের সাথে যুক্ত হওয়ার জন্য ধন্যবাদ ❤️\nFworker আপনাকে দিচ্ছে ঘরে বসে সহজে ও নির্ভরযোগ্য আয়ের সুযোগ 💼\n\n📌 বর্তমানে আমাদের কাজগুলোঃ\n\n1️⃣ 👥 রেফারেল ইনকাম (৪ জেনারেশন পর্যন্ত)\n2️⃣ 📋 ডেইলি টাস্ক কমপ্লিট করে ইনকাম\n3️⃣ 🛠️ মাইক্রো জব করে ইনকাম\n4️⃣ 🎬 এড দেখে ইনকাম\n5️⃣ 👍 লাইক-ফলো করে ইনকাম\n6️⃣ 💰 প্রতিটি ইউজার অ্যাক্টিভ করলে ৳২০০ কমিশন\n7️⃣ 🏆 লিডারবোর্ড বোনাস\n8️⃣ 🎁 গিফট কোড ব্যবহার করে বিশেষ বোনাস\n\n💵 রেফারেল বোনাস (৪ জেনারেশন)\n\n🔹 ১ম জেনারেশন ➝ ৳10\n🔹 ২য় জেনারেশন ➝ ৳5\n🔹 ৩য় জেনারেশন ➝ ৳2\n🔹 ৪র্থ জেনারেশন ➝ ৳2\n\n📋 টাস্ক ইনকাম\n\n✔️ ১ম টাস্ক ➝ ৳10\n✔️ ২য় টাস্ক ➝ ৳20\n✔️ ৩য় টাস্ক ➝ ৳30\n✔️ ৪র্থ টাস্ক ➝ ৳50\n\n🎁 স্পেশাল রেফারেল বোনাস\n\n🏅 ১০ জন রেফারেল ➝ অতিরিক্ত ৳50\n🏅 ২০ জন রেফারেল ➝ অতিরিক্ত ৳110\n\n📌 শর্ত:\n👉 আপনাকে অবশ্যই একদিনে ওই রেফারেলগুলো কমপ্লিট করতে হবে তাহলেই বোনাস পাবেন।\n\n💳 উত্তোলন সুবিধা\n\n✅ মাত্র ৳40 হলেই উত্তোলন করতে পারবেন\n👉 বিকাশ ও নগদ এ ক্যাশআউট সুবিধা\n\n👤 এখনই একাউন্ট করুন:\n👉 এখানে ক্লিক করে একাউন্ট করুন\n\n🔑 \n\n❤️ Fworker Team – আপনার সফল ভবিষ্যতের সাথী ❤️\n\n📌 কোম্পানি লঞ্চ: ১ সেপ্টেম্বর\n📌 Founder: হাসান রাজা\n📌 জেলা: কুমিল্লা\n📌 অভিজ্ঞতা: ২-৩ বছর\n\nNote: 😊🌸🙏",
+                "Fworker সম্পর্কে জানতে চাই": "Fworker হলো একটি অনলাইন প্ল্যাটফর্ম যেখানে আপনি বিভিন্ন ছোট ছোট কাজ যেমন লাইক, ফলো, টাইপিং এবং অন্যান্য ডিজিটাল টাস্ক সম্পন্ন করে অর্থ উপার্জন করতে পারেন। আমরা সহজ এবং সুরক্ষিত উপায়ে আয়ের সুযোগ প্রদান করি।",
+                // Add more specific responses here
+            };
+
+            // Function to add a message to the chat
+            function addMessage(text, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message');
+                messageDiv.classList.add(sender === 'user' ? 'user-message' : 'bot-message');
+                
+                // For account verify, add specific class for styling and innerHTML
+                if (sender === 'bot' && (text.includes("একাউন্ট ভেরিফাই করার প্রক্রিয়া:") || text.includes("বিস্তারিত জানতে নিচের ভিডিওটি দেখুন:"))) {
+                    messageDiv.classList.add('account-verify');
+                    messageDiv.innerHTML = text; // Use innerHTML for rich content
+                } else {
+                    messageDiv.textContent = text;
+                }
+                
+                chatBody.appendChild(messageDiv);
+                chatBody.scrollTop = chatBody.scrollHeight; // Scroll to bottom
             }
-            const isActive = card.classList.contains('active');
-            document.querySelectorAll('.admin-card').forEach(c => c.classList.remove('active'));
-            if (!isActive) {
-                card.classList.add('active');
+
+            // Function to handle sending messages
+            async function sendMessage() {
+                const messageText = userInput.value.trim();
+                if (messageText === '') return;
+
+                addMessage(messageText, 'user');
+                userInput.value = '';
+
+                // Simulate bot typing
+                const typingIndicator = document.createElement('div');
+                typingIndicator.classList.add('message', 'bot-message');
+                typingIndicator.textContent = 'টাইপ করছে...';
+                chatBody.appendChild(typingIndicator);
+                chatBody.scrollTop = chatBody.scrollHeight;
+
+                await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate delay
+
+                chatBody.removeChild(typingIndicator); // Remove typing indicator
+
+                let botReply = botResponses[messageText] || "দুঃখিত, আমি আপনার প্রশ্নটি বুঝতে পারিনি। আপনি কি অন্যভাবে জিজ্ঞেস করতে পারেন অথবা উপরের অপশনগুলো থেকে চেষ্টা করতে পারেন?";
+                
+                // Check if the bot reply is for account verification to apply special styling
+                if (messageText === "কিভাবে একাউন্ট ভেরিফাই করব?" || messageText === "একাউন্ট ভেরিফাই") {
+                    addMessage(botReply, 'bot'); // This will use innerHTML due to the check in addMessage
+                } else {
+                    addMessage(botReply, 'bot');
+                }
+                
+                chatBody.scrollTop = chatBody.scrollHeight;
             }
+
+            sendBtn.addEventListener('click', sendMessage);
+            userInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+
+            // Handle Quick Reply button clicks
+            initialQuickReplies.addEventListener('click', (e) => {
+                if (e.target.classList.contains('suggestion-btn')) {
+                    const question = e.target.dataset.question;
+                    userInput.value = question;
+                    sendMessage();
+                }
+            });
         });
-    });
 
-    // --- Live Chat Logic ---
-    const chatModal = document.getElementById('live-chat-modal');
-    const openChatBtn = document.getElementById('live-chat-fab');
-    const closeChatBtn = document.querySelector('.close-chat-btn');
-    const chatBody = document.getElementById('chat-body');
-    const chatInput = document.getElementById('chat-input');
-    const sendBtn = document.getElementById('send-btn');
-    const quickRepliesContainer = document.getElementById('quick-replies');
-
-    const quickReplyOptions = ["পেমেন্ট সমস্যা", "অ্যাকাউন্ট সমস্যা", "ডিপোজিট তথ্য", "উইথড্র তথ্য", "অন্যান্য"];
-
-    function generateQuickReplies() {
-        quickRepliesContainer.innerHTML = '';
-        quickReplyOptions.forEach(text => {
-            const button = document.createElement('button');
-            button.className = 'quick-reply-btn';
-            button.textContent = text;
-            quickRepliesContainer.appendChild(button);
-        });
-    }
-
-    openChatBtn.addEventListener('click', () => {
-        chatModal.classList.add('active');
-        // Clear previous chat and show initial message
-        if (chatBody.children.length === 0) {
-            setTimeout(() => {
-                addMessage("হ্যালো! আমি আপনার ডিজিটাল অ্যাসিস্ট্যান্ট। কিভাবে সাহায্য করতে পারি?", 'bot');
-                generateQuickReplies();
-            }, 500);
+        // Theme toggle logic (optional)
+        function toggleTheme() {
+            const html = document.documentElement;
+            html.dataset.theme = html.dataset.theme === 'light' ? 'dark' : 'light';
         }
-    });
-    closeChatBtn.addEventListener('click', () => chatModal.classList.remove('active'));
-
-    const botResponses = {
-        defaultReply: "দুঃখিত, আমি আপনার প্রশ্নটি বুঝতে পারিনি। বিস্তারিত সাহায্যের জন্য, অনুগ্রহ করে আমাদের একজন <a href='#' onclick='document.querySelector(\".close-chat-btn\").click(); return false;'>অ্যাডমিনের</a> সাথে যোগাযোগ করুন।",
-        pement: "পেমেন্ট সম্পর্কিত সমস্যার জন্য, অনুগ্রহ করে আপনার পেমেন্টের তথ্যসহ (ট্রানজেকশন আইডি, পরিমাণ) আমাদের একজন অ্যাডমিনের সাথে সরাসরি যোগাযোগ করুন।",
-        account: "আপনার অ্যাকাউন্ট সম্পর্কিত যেকোনো সমস্যার জন্য, আপনার ইউজারনেম উল্লেখ করে আমাদের একজন সাপোর্টারকে জানান। তিনি দ্রুত আপনার সমস্যা সমাধান করবেন।",
-        deposit: "ডিপোজিট করার নিয়ম জানতে বা কোনো সমস্যায় পড়লে আমাদের অ্যাডমিনকে জানান।",
-        withdraw: "উইথড্র করার নিয়ম বা স্ট্যাটাস জানতে আমাদের সাপোর্ট টিমের সাথে কথা বলুন।",
-        greetings: ["হাই!", "হ্যালো!", "আসসালামু আলাইকুম, ওয়ালাইকুমুস সালাম!", "সালাম, ওয়ালাইকুমুস সালাম!"],
-    };
-
-    function addMessage(text, sender) {
-        const messageDiv = document.createElement('div');
-        messageDiv.className = `chat-message ${sender}`;
-        const p = document.createElement('p');
-        p.innerHTML = text; // Use innerHTML to render the link in defaultReply
-        messageDiv.appendChild(p);
-        chatBody.appendChild(messageDiv);
-        chatBody.scrollTop = chatBody.scrollHeight;
-    }
-
-    function getBotResponse(userText) {
-        const text = userText.toLowerCase();
-        if (text.includes("হাই") || text.includes("হ্যালো")) return botResponses.greetings[Math.floor(Math.random() * 2)];
-        if (text.includes("সালাম") || text.includes("আসসালামু আলাইকুম")) return botResponses.greetings[Math.floor(Math.random() * 2) + 2];
-        if (text.includes("পেমেন্ট")) return botResponses.pement;
-        if (text.includes("একউন্ট") || text.includes("অ্যাকাউন্ট")) return botResponses.account;
-        if (text.includes("ডিপোজিট")) return botResponses.deposit;
-        if (text.includes("উইথড্র")) return botResponses.withdraw;
-        return botResponses.defaultReply;
-    }
-
-    function handleSend() {
-        const userText = chatInput.value.trim();
-        if (!userText) return;
-        addMessage(userText, 'user');
-        chatInput.value = '';
-        quickRepliesContainer.innerHTML = ''; // Hide quick replies after user types
-
-        setTimeout(() => {
-            const botText = getBotResponse(userText);
-            addMessage(botText, 'bot');
-        }, 1000);
-    }
-
-    sendBtn.addEventListener('click', handleSend);
-    chatInput.addEventListener('keypress', e => {
-        if (e.key === 'Enter' && !e.shiftKey) {
-            e.preventDefault();
-            handleSend();
-        }
-    });
-    
-    quickRepliesContainer.addEventListener('click', e => {
-        if(e.target.classList.contains('quick-reply-btn')) {
-            const quickText = e.target.textContent;
-            addMessage(quickText, 'user');
-            quickRepliesContainer.innerHTML = ''; // Hide quick replies
-            setTimeout(() => addMessage(getBotResponse(quickText), 'bot'), 1000);
-        }
-    });
-});
-</script>
+    </script>
 </body>
 </html>
